@@ -36,3 +36,4 @@ runs:
       run: |
         cp .github/workflows/ci.bazelrc ~/.bazelrc
         echo 'build:remote-cache --remote_header=x-buildbuddy-api-key=${{ inputs.buildbuddy-api-key }}' >> ~/.bazelrc
+        echo 'build:remote-cache --bes_header=x-buildbuddy-api-key=${{ inputs.buildbuddy-api-key }}' >> ~/.bazelrc
