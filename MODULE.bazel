@@ -21,6 +21,11 @@ multitransition_config = use_extension("//:extensions.bzl", "multitransition_con
 use_repo(multitransition_config, "multitransition_config")
 
 bazel_dep(
+    name = "apple_support",
+    version = "2.12.0",
+    dev_dependency = True,
+)
+bazel_dep(
     name = "buildifier_prebuilt",
     version = "8.2.1.1",
     dev_dependency = True,

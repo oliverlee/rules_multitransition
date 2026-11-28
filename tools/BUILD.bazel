@@ -1,3 +1,4 @@
+load("@apple_support//xcode:xcode_config.bzl", "detected_xcodes", "xcode_config")
 load("@buildifier_prebuilt//:rules.bzl", "buildifier")
 
 buildifier(
@@ -8,4 +9,13 @@ buildifier(
     ],
     mode = "fix",
     tags = ["manual"],
+)
+
+# The default `detected_versions` is `@local_config_xcode`, which runs `xcrun`
+# for each installed Xcode.
+detected_xcodes(name = "no_detected_xcodes")
+
+xcode_config(
+    name = "host_xcodes",
+    detected_versions = ":no_detected_xcodes",
 )
