@@ -40,20 +40,13 @@ bazel_dep(
 [
     archive_override(
         module_name = "cortex_m",
-        integrity = "sha256-RCBK+5PFoY950AbzLU7AmyqE8rVOmGN9Pkxw2YWXXhk=",
-        patch_cmds = [
-            # `xcode_config` is not a builtin in Bazel 9
-            "sed -i.orig '/^xcode_config(/d' BUILD.bazel",
-            # Bazel 9 provides `runfiles.bash` at the legacy path only via
-            # root symlinks in `default_runfiles`, not in `files`
-            "perl -0pi -e 's/\\n\\s*transitive_files = ctx.attr._runfiles.files,\\n\\s*\\)/\\n            ).merge(ctx.attr._runfiles[DefaultInfo].default_runfiles)/' rules/qemu_runner.bzl",
-        ],
+        integrity = "sha256-gPWp6yqm58cCFNLZQtzC94B2l/8PwHEfti3AYhLZjXw=",
         strip_prefix = "cortex_m-{}".format(commit),
         urls = [
             "https://github.com/oliverlee/cortex_m/archive/{}.tar.gz".format(commit),
         ],
     )
-    for commit in ["37981beef61a75c26672e9330c1cf6da875af7bc"]
+    for commit in ["06d65ad742b643290b63186ca1d7b825e6169ccb"]
 ]
 
 [

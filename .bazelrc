@@ -23,10 +23,6 @@ build:remote-cache --legacy_important_outputs=false
 
 test --test_output=errors
 
-# Bazel 9 has no exec platform for bare-metal test targets
-# https://github.com/oliverlee/cortex_m/issues/75
-test --use_target_platform_for_tests
-
 # skip the examples that use 'cortex_m', which fetches QEMU with nix
 common:no_nix --deleted_packages=target_compatible_with
 common:no_nix --deleted_packages=target_platform
