@@ -25,7 +25,7 @@ BAZEL_VERSIONS = [
         "version": "8.x",
     },
     {
-        "flags": ["--lockfile_mode=off"],
+        "flags": ["--lockfile_mode=off", "--config=bazel9"],
         "startup_flags": ["--experimental_remote_repo_contents_cache"],
         "version": "9.x",
     },
