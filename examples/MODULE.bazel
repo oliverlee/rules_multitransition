@@ -55,7 +55,14 @@ bazel_dep(
         integrity = "sha256-QKl/PAnjE4O4IEKIwImJIT3ihjtWHPTY9h5FBg7yKFQ=",
         # `@local_config_platform` is removed in Bazel 9
         # https://github.com/hexdae/toolchains_arm_gnu/pull/99
-        patch_cmds = ["sed -i.orig 's|@local_config_platform//:constraints.bzl|@platforms//host:constraints.bzl|' toolchain/templates/toolchain.bazel"],
+        patch_cmds = [
+            "sed -i.orig 's|@local_config_platform//:constraints.bzl|@platforms//host:constraints.bzl|' toolchain/templates/toolchain.bazel",
+            # Mark the toolchain archive and hub repos as reproducible for the
+            # repo contents cache. Bazel 7.1.0 has no `repo_metadata`, and
+            # `cortex_m` loads the hub repo in every build.
+            "sed -i.orig 's|^        repository_ctx.patch(patch, strip = 1)$|&\\\n    return repository_ctx.repo_metadata(reproducible = True) if hasattr(repository_ctx, \"repo_metadata\") else None|' deps.bzl",
+            "sed -i.orig 's|^toolchains_arm_gnu_repo = repository_rule($|    return repository_ctx.repo_metadata(reproducible = True) if hasattr(repository_ctx, \"repo_metadata\") else None\\\n\\\n&|' deps.bzl",
+        ],
         strip_prefix = "toolchains_arm_gnu-{}".format(commit),
         urls = [
             "https://github.com/hexdae/toolchains_arm_gnu/archive/{}.tar.gz".format(commit),

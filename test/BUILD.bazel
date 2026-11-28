@@ -15,7 +15,10 @@ sh_binary(
         bazel_binary = bazel_binaries.label(
             bazel_binaries.versions.current if bazel["version"] == "pinned" else bazel["version"],
         ),
-        env = {"BAZEL_TEST_OPTS": " ".join(bazel["flags"])},
+        env = {
+            "BAZEL_STARTUP_OPTS": " ".join(bazel["startup_flags"]),
+            "BAZEL_TEST_OPTS": " ".join(bazel["flags"]),
+        },
         runner = "examples.bash",
     )
     for bazel in BAZEL_VERSIONS

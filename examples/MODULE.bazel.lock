@@ -355,7 +355,7 @@
     },
     "@@toolchains_arm_gnu+//:extensions.bzl%arm_toolchain": {
       "general": {
-        "bzlTransitiveDigest": "7cBQIOrC82GgpTX8JX9Us34NRNTF8K1tTb42EFiHMAs=",
+        "bzlTransitiveDigest": "z6QZNlgVGyRmyFX6vww3yfdzqIVcg1qvpgkyRQ9ebMI=",
         "usagesDigest": "ulUEgZficm3b0faBHwB4RGBbSzr2S7YyXt5Ub14PWYc=",
         "recordedInputs": [
           "REPO_MAPPING:rules_cc+,bazel_tools bazel_tools",
