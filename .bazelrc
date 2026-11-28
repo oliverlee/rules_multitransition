@@ -36,4 +36,8 @@ common:bazel7 --experimental_retain_test_configuration_across_testonly
 # 'examples/python'
 common:bazel7 --experimental_inprocess_symlink_creation
 
+# `%workspace%` is the directory of the command, not of this file: `examples/`,
+# which imports this file, loads its own `tools/xcode.bazelrc`.
+try-import %workspace%/tools/xcode.bazelrc
+
 try-import %workspace%/user.bazelrc

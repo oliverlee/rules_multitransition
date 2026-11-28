@@ -15,12 +15,12 @@ BAZEL_VERSIONS = [
         "version": "7.1.0",
     },
     {
-        "flags": [],
+        "flags": ["--config=bazel8"],
         "startup_flags": ["--experimental_remote_repo_contents_cache"],
         "version": "pinned",
     },
     {
-        "flags": ["--lockfile_mode=off"],
+        "flags": ["--lockfile_mode=off", "--config=bazel8"],
         "startup_flags": ["--experimental_remote_repo_contents_cache"],
         "version": "8.x",
     },
