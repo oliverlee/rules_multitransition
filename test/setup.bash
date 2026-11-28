@@ -32,7 +32,8 @@ fi
 # the repository cache, to '$TEST_TMPDIR', which Bazel clears between runs.
 export BIT_STARTUP_OPTIONS="\
   --output_user_root=$BAZEL_OUTPUT_BASE/examples_test/output_user_root \
-  --output_base=$dir/output_base"
+  --output_base=$dir/output_base \
+  ${BAZEL_STARTUP_OPTS:-}"
 
 runner="$RUNFILES_DIR/$RUNNER"
 cd "$dir/src"
